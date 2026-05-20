@@ -1,57 +1,61 @@
-import { StrictMode } from 'react';
+import { StrictMode, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
-import { marketAnalysis } from './data/marketAnalysis';
+import { type MarketAnalysis, marketAnalyses } from './data/marketAnalysis';
 
-type Indicator = {
-  name: string;
-  value: string;
-  trend: '上昇' | '横ばい' | '低下';
-  note: string;
-};
-
-type Sector = {
-  name: string;
-  reason: string;
-  examples: readonly string[];
-  confidence: '高' | '中' | '低';
-};
-
-type SectorFlow = {
-  category: string;
-  sectors: readonly Sector[];
-};
-
-type WatchSector = {
-  name: string;
-  risk: string;
-  examples: readonly string[];
-};
-
-type Scenario = {
-  type: '強気' | '弱気' | '中立';
-  condition: string;
-  expectedSectors: readonly string[];
-  note: string;
-};
-
-function Header() {
+function Header({
+  analysis,
+  selectedDate,
+  onDateChange,
+}: {
+  analysis: MarketAnalysis;
+  selectedDate: string;
+  onDateChange: (date: string) => void;
+}) {
   return (
     <header className="site-header">
       <div>
         <p className="eyebrow">市場全体のサマリー / 情報提供目的の個人用ダッシュボード</p>
-        <h1>{marketAnalysis.marketSummary.title}</h1>
-        <p className="summary">{marketAnalysis.marketSummary.overview}</p>
+        <h1>{analysis.marketSummary.title}</h1>
+        <p className="summary">{analysis.marketSummary.overview}</p>
       </div>
       <div className="date-box">
-        <span>更新日</span>
-        <strong>{marketAnalysis.marketSummary.date}</strong>
+        <label htmlFor="analysis-date">分析日を選択</label>
+        <select
+          id="analysis-date"
+          value={selectedDate}
+          onChange={(event) => onDateChange(event.target.value)}
+        >
+          {marketAnalyses.map((item) => (
+            <option value={item.marketSummary.date} key={item.marketSummary.date}>
+              {item.marketSummary.date}
+            </option>
+          ))}
+        </select>
       </div>
     </header>
   );
 }
 
-function IndicatorCards({ indicators }: { indicators: readonly Indicator[] }) {
+function ChangeSection({ changes }: { changes: readonly string[] }) {
+  return (
+    <section className="section">
+      <div className="section-title">
+        <h2>前回分析からの変化点</h2>
+        <p>前回メモと比べて、見方が変わった部分を確認します。</p>
+      </div>
+      <div className="card change-card">
+        <ul>
+          {changes.map((change) => (
+            <li key={change}>{change}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function IndicatorCards({ indicators }: { indicators: MarketAnalysis['indicators'] }) {
   return (
     <section className="section">
       <div className="section-title">
@@ -78,8 +82,8 @@ function SectorSection({
   sectorFlows,
   watchSectors,
 }: {
-  sectorFlows: readonly SectorFlow[];
-  watchSectors: readonly WatchSector[];
+  sectorFlows: MarketAnalysis['sectorFlows'];
+  watchSectors: MarketAnalysis['watchSectors'];
 }) {
   return (
     <section className="section">
@@ -124,7 +128,7 @@ function SectorSection({
   );
 }
 
-function ScenarioSection({ scenarios }: { scenarios: readonly Scenario[] }) {
+function ScenarioSection({ scenarios }: { scenarios: MarketAnalysis['scenarios'] }) {
   return (
     <section className="section">
       <div className="section-title">
@@ -151,9 +155,7 @@ function ScenarioSection({ scenarios }: { scenarios: readonly Scenario[] }) {
   );
 }
 
-function StrategySection() {
-  const strategy = marketAnalysis.swingStrategy;
-
+function StrategySection({ strategy }: { strategy: MarketAnalysis['swingStrategy'] }) {
   return (
     <section className="section">
       <div className="section-title">
@@ -177,7 +179,7 @@ function StrategySection() {
   );
 }
 
-function EventSection() {
+function EventSection({ events }: { events: readonly string[] }) {
   return (
     <section className="section">
       <div className="section-title">
@@ -185,17 +187,17 @@ function EventSection() {
         <p>相場の前提が変わる可能性がある予定を確認します。</p>
       </div>
       <div className="card event-card">
-        <InfoList title="確認する予定" items={marketAnalysis.swingStrategy.eventsToWatch} />
+        <InfoList title="確認する予定" items={events} />
       </div>
     </section>
   );
 }
 
-function Disclaimer() {
+function Disclaimer({ text }: { text: string }) {
   return (
     <footer className="disclaimer">
       <h2>免責事項</h2>
-      <p>{marketAnalysis.disclaimer}</p>
+      <p>{text}</p>
     </footer>
   );
 }
@@ -214,18 +216,33 @@ function InfoList({ title, items }: { title: string; items: readonly string[] })
 }
 
 function App() {
+  const latestDate = useMemo(() => {
+    return [...marketAnalyses].sort((a, b) =>
+      b.marketSummary.date.localeCompare(a.marketSummary.date),
+    )[0].marketSummary.date;
+  }, []);
+  const [selectedDate, setSelectedDate] = useState(latestDate);
+  const selectedAnalysis =
+    marketAnalyses.find((analysis) => analysis.marketSummary.date === selectedDate) ??
+    marketAnalyses[0];
+
   return (
     <main className="page-shell">
-      <Header />
-      <IndicatorCards indicators={marketAnalysis.indicators} />
-      <SectorSection
-        sectorFlows={marketAnalysis.sectorFlows}
-        watchSectors={marketAnalysis.watchSectors}
+      <Header
+        analysis={selectedAnalysis}
+        selectedDate={selectedDate}
+        onDateChange={setSelectedDate}
       />
-      <ScenarioSection scenarios={marketAnalysis.scenarios} />
-      <StrategySection />
-      <EventSection />
-      <Disclaimer />
+      <ChangeSection changes={selectedAnalysis.changesFromPrevious} />
+      <IndicatorCards indicators={selectedAnalysis.indicators} />
+      <SectorSection
+        sectorFlows={selectedAnalysis.sectorFlows}
+        watchSectors={selectedAnalysis.watchSectors}
+      />
+      <ScenarioSection scenarios={selectedAnalysis.scenarios} />
+      <StrategySection strategy={selectedAnalysis.swingStrategy} />
+      <EventSection events={selectedAnalysis.swingStrategy.eventsToWatch} />
+      <Disclaimer text={selectedAnalysis.disclaimer} />
     </main>
   );
 }

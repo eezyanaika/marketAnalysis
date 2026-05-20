@@ -9,36 +9,75 @@ npm install
 npm run dev
 ```
 
+PowerShell で `npm` が実行ポリシーに止められる場合は、次のように `npm.cmd` を使ってください。
+
+```bash
+npm.cmd install
+npm.cmd run dev
+```
+
 表示されたローカル URL をブラウザで開くと、ダッシュボードを確認できます。
 
 ## データ更新方法
 
 表示内容は `src/data/marketAnalysis.ts` にまとめています。
 
-たとえば主要指標を変えたい場合は、`indicators` の中の `name`、`value`、`trend`、`note` を編集します。
+現在は `marketAnalyses` という配列で、複数日分の分析データを管理しています。画面上部のセレクトボックスで日付を選ぶと、その日付の分析内容に切り替わります。
+
+## 新しい分析データの追加方法
+
+1. `src/data/marketAnalysis.ts` を開きます。
+2. `marketAnalyses` 配列の先頭に、既存データと同じ形のオブジェクトを追加します。
+3. `marketSummary.date` に `YYYY-MM-DD` 形式の日付を入れます。
+4. `changesFromPrevious` に、前回分析から変えた見方を箇条書きで入れます。
+5. 保存後、画面上部のセレクトボックスに新しい日付が表示されます。
+
+例:
 
 ```ts
 {
-  name: '日経平均',
-  value: 'やや強含み',
-  trend: '上昇',
-  note: '大型株への資金流入が続くかを確認します。',
+  marketSummary: {
+    title: '日本株市場分析ダッシュボード',
+    date: '2026-05-27',
+    overview: 'ここに市場全体の見方を書きます。',
+  },
+  indicators: [
+    {
+      name: '日経平均',
+      value: '底堅い',
+      trend: '横ばい',
+      note: '確認したいポイントを書きます。',
+    },
+  ],
+  sectorFlows: [],
+  watchSectors: [],
+  scenarios: [],
+  swingStrategy: {
+    stance: '無理に方向を決めず、強い銘柄を監視する',
+    targets: [],
+    conditions: [],
+    stopLoss: [],
+    takeProfit: [],
+    eventsToWatch: [],
+  },
+  changesFromPrevious: ['前回より高配当株を重視する見方に変更しました。'],
+  disclaimer:
+    'このサイトは情報提供目的で作成した個人用の分析整理ツールです。掲載内容は投資助言ではありません。最終的な投資判断は、ご自身の責任で行ってください。',
 }
 ```
-
-セクターを追加したい場合は、`sectorFlows` の `sectors` に同じ形のデータを追加してください。
 
 注意点:
 
 - `trend` は `上昇`、`横ばい`、`低下` のどれかにしてください。
 - `confidence` は `高`、`中`、`低` のどれかにしてください。
+- `date` は並び替えしやすいように `YYYY-MM-DD` 形式にしてください。
 - 投資判断を断定する表現は避け、情報整理用のメモとして記載してください。
 
 ## 今後追加できる機能案
 
 - 指標やセクターの簡単なグラフ表示
 - セクター名や銘柄例での検索機能
-- 更新日ごとの分析メモ履歴
+- 日付ごとの差分をより細かく比較する機能
 - 強気、弱気、警戒セクターの絞り込み
 - CSV からデータを読み込む仕組み
 

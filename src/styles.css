@@ -70,19 +70,26 @@ p {
   border-radius: 8px;
 }
 
-.date-box span,
-.date-box strong {
+.date-box label,
+.date-box select {
   display: block;
 }
 
-.date-box span {
+.date-box label {
   color: #617080;
   font-size: 0.85rem;
 }
 
-.date-box strong {
-  margin-top: 4px;
-  font-size: 1.05rem;
+.date-box select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  color: #17324d;
+  background: #f7fafc;
+  border: 1px solid #cfd8e3;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
 }
 
 .section {
@@ -185,6 +192,19 @@ p {
 .stack {
   display: grid;
   gap: 14px;
+}
+
+.change-card {
+  border-left: 6px solid #315b7d;
+}
+
+.change-card ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.change-card li + li {
+  margin-top: 8px;
 }
 
 .sector-item {
