@@ -1,0 +1,324 @@
+:root {
+  color: #1c2430;
+  background: #eef2f6;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+.page-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+  padding: 32px;
+  color: white;
+  background: linear-gradient(135deg, #17324d, #315b7d);
+  border-radius: 8px;
+}
+
+.site-header h1 {
+  margin-bottom: 12px;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: #c8e2f7;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.summary {
+  max-width: 760px;
+  margin-bottom: 0;
+  color: #e6f0f8;
+}
+
+.date-box {
+  min-width: 170px;
+  padding: 16px;
+  color: #17324d;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.date-box span,
+.date-box strong {
+  display: block;
+}
+
+.date-box span {
+  color: #617080;
+  font-size: 0.85rem;
+}
+
+.date-box strong {
+  margin-top: 4px;
+  font-size: 1.05rem;
+}
+
+.section {
+  margin-top: 32px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.section-title h2 {
+  margin-bottom: 0;
+  font-size: 1.45rem;
+}
+
+.section-title p {
+  margin-bottom: 0;
+  color: #607083;
+}
+
+.card {
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #d9e0e8;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(30, 45, 62, 0.06);
+}
+
+.indicator-grid,
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.indicator-card {
+  min-height: 190px;
+}
+
+.card-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.indicator-value {
+  margin: 18px 0 10px;
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.muted,
+.examples {
+  color: #617080;
+}
+
+.trend,
+.confidence,
+.scenario-label,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.trend-上昇,
+.confidence-高 {
+  color: #0f5132;
+  background: #d9f4e5;
+}
+
+.trend-横ばい,
+.confidence-中 {
+  color: #664d03;
+  background: #fff0c2;
+}
+
+.trend-低下,
+.confidence-低 {
+  color: #842029;
+  background: #f8d7da;
+}
+
+.sector-layout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.sector-item {
+  padding-top: 14px;
+  border-top: 1px solid #e7ecf1;
+}
+
+.sector-item h4 {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
+.warning-card {
+  border-color: #f2b8bf;
+  background: #fff8f8;
+}
+
+.scenario {
+  border-top: 6px solid #7a8793;
+}
+
+.scenario-強気 {
+  border-top-color: #2e8b57;
+}
+
+.scenario-中立 {
+  border-top-color: #d19b2a;
+}
+
+.scenario-弱気 {
+  border-top-color: #c44f5a;
+}
+
+.scenario-label {
+  margin-bottom: 14px;
+  color: #25415e;
+  background: #e8f0f7;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.tag {
+  color: #24435f;
+  background: #eef4f9;
+}
+
+.strategy-card {
+  display: grid;
+  gap: 24px;
+}
+
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.info-list h4 {
+  margin-bottom: 8px;
+}
+
+.info-list ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.info-list li + li {
+  margin-top: 6px;
+}
+
+.event-card {
+  border-left: 6px solid #315b7d;
+}
+
+.disclaimer {
+  margin-top: 32px;
+  padding: 24px;
+  color: #49321b;
+  background: #fff6df;
+  border: 1px solid #edd491;
+  border-radius: 8px;
+}
+
+.disclaimer h2 {
+  font-size: 1.2rem;
+}
+
+.disclaimer p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .site-header,
+  .section-title {
+    display: block;
+  }
+
+  .date-box {
+    margin-top: 20px;
+  }
+
+  .indicator-grid,
+  .sector-layout,
+  .scenario-grid,
+  .strategy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    width: min(100% - 20px, 1120px);
+    padding: 16px 0;
+  }
+
+  .site-header,
+  .card,
+  .disclaimer {
+    padding: 18px;
+  }
+
+  .indicator-grid,
+  .sector-layout,
+  .scenario-grid,
+  .strategy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-topline {
+    align-items: start;
+  }
+}
